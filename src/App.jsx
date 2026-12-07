@@ -1,5 +1,5 @@
-
-import { motion } from "motion/react";
+import { useState } from 'react';
+import { motion } from 'motion/react';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -9,138 +9,247 @@ import {
   Mail,
   Download,
   Send,
-} from "lucide-react";
- import {Github , Linkedin} from 'lucide-brands';
-
-
-const technologies = [
-  "Python",
-  "Machine Learning",
-  "NLP",
-  "RAG",
-  "Computer Vision",
-];
-
+} from 'lucide-react';
+import { Github, Linkedin } from 'lucide-brands';
 
 const projects = [
+  // AI & MACHINE LEARNING
   {
-    number: "01",
-    category: "NATURAL LANGUAGE PROCESSING",
-    title: "Customer Satisfaction Analysis",
+    number: '01',
+    filterCategory: 'AI & Machine Learning',
+    category: 'NATURAL LANGUAGE PROCESSING',
+    title: 'Customer Satisfaction Analysis',
     description:
-  "An NLP-based solution combining zero-shot classification and Large Language Models to analyze customer feedback, identify opinions and generate criterion-based summaries.",
-    technologies: ["Python", "BART-MNLI", "Qwen2.5", "FastAPI", "MySQL", "React"],
-    type: "Professional Internship",
-    accent: "from-violet-600/30 to-blue-600/10",
-    symbol: "NLP",
+      'An NLP-based solution combining zero-shot classification and Large Language Models to analyze customer feedback, identify opinions and generate criterion-based summaries.',
+    contribution:
+      'Developed an AI-powered customer feedback analysis module during my internship, combining BART-MNLI and Qwen2.5 and integrating it into an existing application.',
+    technologies: [
+      'Python',
+      'BART-MNLI',
+      'Qwen2.5',
+      'FastAPI',
+      'MySQL',
+      'React',
+    ],
+    type: 'Professional Internship',
+    accent: 'from-violet-600/30 to-blue-600/10',
+    symbol: 'NLP',
+    
   },
   {
-    number: "02",
-    category: "GENERATIVE AI · RAG",
-    title: "RAG Document Chatbot",
+    number: '02',
+    filterCategory: 'AI & Machine Learning',
+    category: 'GENERATIVE AI · RAG',
+    title: 'RAG Document Chatbot',
     description:
-  "A Retrieval-Augmented Generation (RAG) system that processes PDF documents, retrieves relevant information using vector embeddings and FAISS, and generates grounded answers with source citations.",
-    technologies: ["Python", "FAISS", "Embeddings", "LLM", "Streamlit"],
-    type: "Personal Project",
-    accent: "from-blue-600/30 to-cyan-600/10",
-    symbol: "RAG",
+      'A Retrieval-Augmented Generation system that processes PDF documents, retrieves relevant information using vector embeddings and FAISS, and generates grounded answers with source citations.',
+    technologies: ['Python', 'FAISS', 'Embeddings', 'LLM', 'Streamlit'],
+    type: 'Personal Project',
+    accent: 'from-blue-600/30 to-cyan-600/10',
+    symbol: 'RAG',
   },
   {
-    number: "03",
-    category: "MACHINE LEARNING",
-    title: "Customer Churn Prediction",
+    number: '03',
+    filterCategory: 'AI & Machine Learning',
+    category: 'MACHINE LEARNING',
+    title: 'Customer Churn Prediction',
     description:
-  "A supervised machine learning project for predicting customer churn, involving data preprocessing, class imbalance handling, model comparison and explainability using SHAP.",
-    technologies: ["Python", "Scikit-learn", "Pandas", "SHAP", "Streamlit"],
-    type: "Data Science Project",
-    accent: "from-fuchsia-600/30 to-violet-600/10",
-    symbol: "ML",
+      'A supervised machine learning project for predicting customer churn, involving data preprocessing, class imbalance handling, model comparison and explainability using SHAP.',
+    technologies: ['Python', 'Scikit-learn', 'Pandas', 'SHAP', 'Streamlit'],
+    type: 'Data Science Project',
+    accent: 'from-fuchsia-600/30 to-violet-600/10',
+    symbol: 'ML',
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/NassiraSgr/Customer-Churn-Prediction-ML-Project',
+      },
+    ],
   },
   {
-    number: "04",
-    category: "COMPUTER VISION",
-    title: "Facial Recognition Attendance System",
+    number: '04',
+    filterCategory: 'AI & Machine Learning',
+    category: 'COMPUTER VISION',
+    title: 'Facial Recognition Attendance System',
     description:
-  "A computer vision project combining face detection, DeepFace embeddings and SVM classification to support an automated attendance management workflow.",
-    technologies: ["Python", "DeepFace", "SVM", "OpenCV"],
-    type: "Academic Project",
-    accent: "from-indigo-600/30 to-purple-600/10",
-    symbol: "CV",
+      'A computer vision project combining face detection, DeepFace embeddings and SVM classification to support an automated attendance management workflow.',
+    technologies: ['Python', 'DeepFace', 'SVM', 'OpenCV'],
+    type: 'Academic Project',
+    accent: 'from-indigo-600/30 to-purple-600/10',
+    symbol: 'CV',
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/NassiraSgr/attendance-system-in-real-time-using-face-recognition',
+      },
+    ],
+  },
+  {
+    number: '05',
+    filterCategory: 'AI & Machine Learning',
+    category: 'GRAPH NEURAL NETWORKS',
+    title: 'Image Compression Using GNNs',
+    description:
+      'An image compression project based on Graph Neural Networks (GNNs).',
+    technologies: ['Graph Neural Networks', 'Image Processing'],
+    type: 'Academic Project',
+    accent: 'from-cyan-600/30 to-blue-600/10',
+    symbol: 'GNN',
+  },
+
+  // WEB DEVELOPMENT
+  {
+    number: '06',
+    filterCategory: 'Web Development',
+    category: 'FULL-STACK DEVELOPMENT',
+    title: 'TaskMe – Task Management Platform',
+    description:
+      'A task management platform designed to organize work, track progress and support productivity through a structured workflow.',
+    contribution: 'Collaborated on both frontend and backend development.',
+    technologies: [
+      'React',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Socket.IO',
+      'JWT',
+    ],
+    type: 'Collaborative Project',
+    accent: 'from-emerald-600/30 to-cyan-600/10',
+    symbol: 'TASK',
+    links: [
+      {
+        label: 'Frontend',
+        url: 'https://github.com/NassiraSgr/taskme-frontend',
+      },
+      {
+        label: 'Backend',
+        url: 'https://github.com/NassiraSgr/taskme-backend',
+      },
+    ],
+  },
+  {
+    number: '07',
+    filterCategory: 'Web Development',
+    category: 'REAL ESTATE PLATFORM',
+    title: 'ImmoDiva – Rental Platform',
+    description:
+      'A collaborative web development project for an apartment rental platform.',
+    contribution: 'Collaborated on both frontend and backend development.',
+    technologies: [
+      'React',
+      'Tailwind CSS',
+      'Node.js',
+      'Express.js',
+      'Supabase',
+    ],
+    type: 'Collaborative Project',
+    accent: 'from-amber-600/30 to-orange-600/10',
+    symbol: 'IMMO',
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/larhzal/ImmoDiva',
+      },
+    ],
+  },
+  {
+    number: '08',
+    filterCategory: 'Web Development',
+    category: 'E-LEARNING · WEB APPLICATION',
+    title: 'Culture Digitale – E-Learning Platform',
+    description:
+      'A web-based learning platform featuring course access, interactive quizzes, student progress tracking, administration tools and a Rasa-based chatbot.',
+    technologies: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'Python', 'Rasa'],
+    type: 'Academic Project',
+    accent: 'from-pink-600/30 to-violet-600/10',
+    symbol: 'EDU',
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/NassiraSgr/E-Learning-Platforme',
+      },
+    ],
+  },
+
+  // BLOCKCHAIN
+  {
+    number: '09',
+    filterCategory: 'Blockchain',
+    category: 'BLOCKCHAIN TECHNOLOGY',
+    title: 'Blockchain-Based Voting System',
+    description:
+      'A voting system project exploring the use of blockchain technology.',
+    technologies: ['Blockchain'],
+    type: 'Academic Project',
+    accent: 'from-orange-600/30 to-rose-600/10',
+    symbol: 'WEB3',
   },
 ];
-
-
 
 const skillGroups = [
   {
-    number: "01",
-    title: "AI & Machine Learning",
-    description: "Building intelligent systems through machine learning and AI techniques.",
+    number: '01',
+    title: 'AI & Machine Learning',
+    description:
+      'Building intelligent systems through machine learning and AI techniques.',
     skills: [
-      "Machine Learning",
-      "Deep Learning",
-      "NLP",
-      "Computer Vision",
-      "LLMs",
-      "RAG",
-      "FAISS",
-      "SHAP",
+      'Machine Learning',
+      'Deep Learning',
+      'NLP',
+      'Computer Vision',
+      'LLMs',
+      'RAG',
+      'FAISS',
+      'SHAP',
     ],
   },
   {
-    number: "02",
-    title: "Programming & Data",
-    description: "Programming languages and tools for data processing and analysis.",
-    skills: [
-      "Python",
-      "SQL",
-      "Pandas",
-      "NumPy",
-      "JavaScript",
-      "PHP",
-    ],
+    number: '02',
+    title: 'Programming & Data',
+    description:
+      'Programming languages and tools for data processing and analysis.',
+    skills: ['Python', 'SQL', 'Pandas', 'NumPy', 'JavaScript', 'PHP'],
   },
   {
-    number: "03",
-    title: "AI Engineering & Backend",
-    description: "Integrating AI models into applications and building APIs.",
-    skills: [
-      "FastAPI",
-      "REST APIs",
-      "MySQL",
-      "PostgreSQL",
-      "Laravel",
-    ],
+    number: '03',
+    title: 'AI Engineering & Backend',
+    description: 'Integrating AI models into applications and building APIs.',
+    skills: ['FastAPI', 'REST APIs', 'MySQL', 'PostgreSQL', 'Laravel'],
   },
   {
-    number: "04",
-    title: "Application Development",
-    description: "Building interfaces to interact with intelligent applications.",
-    skills: [
-      "React",
-      "Streamlit",
-      "HTML",
-      "CSS",
-    ],
+    number: '04',
+    title: 'Application Development',
+    description:
+      'Building interfaces to interact with intelligent applications.',
+    skills: ['React', 'Streamlit', 'HTML', 'CSS'],
   },
   {
-    number: "05",
-    title: "Tools & Platforms",
-    description: "Tools used throughout my AI and software development projects.",
-    skills: [
-      "Git",
-      "GitHub",
-      "Docker",
-      "Linux",
-      "Google Colab",
-      "Postman",
-    ],
+    number: '05',
+    title: 'Tools & Platforms',
+    description:
+      'Tools used throughout my AI and software development projects.',
+    skills: ['Git', 'GitHub', 'Docker', 'Linux', 'Google Colab', 'Postman'],
   },
 ];
+  const filters = [
+    'All Projects',
+    'AI & Machine Learning',
+    'Web Development',
+    'Blockchain',
+  ];
 
 
 
 function App() {
+
+  const [activeFilter, setActiveFilter] = useState('All Projects');
+
+
+  const filteredProjects =
+    activeFilter === 'All Projects'
+      ? projects
+      : projects.filter((project) => project.filterCategory === activeFilter);
   return (
     <main
       id="home"
@@ -160,12 +269,24 @@ function App() {
         </a>
 
         <div className="hidden items-center gap-9 text-sm text-gray-400 md:flex">
-          <a href="#home" className="transition hover:text-white">Home</a>
-          <a href="#about" className="transition hover:text-white">About</a>
-          <a href="#projects" className="transition hover:text-white">Projects</a>
-          <a href="#experience" className="transition hover:text-white">Experience</a>
-          <a href="#skills" className="transition hover:text-white">Skills</a>
-          <a href="#contact" className="transition hover:text-white">Contact</a>
+          <a href="#home" className="transition hover:text-white">
+            Home
+          </a>
+          <a href="#about" className="transition hover:text-white">
+            About
+          </a>
+          <a href="#projects" className="transition hover:text-white">
+            Projects
+          </a>
+          <a href="#experience" className="transition hover:text-white">
+            Experience
+          </a>
+          <a href="#skills" className="transition hover:text-white">
+            Skills
+          </a>
+          <a href="#contact" className="transition hover:text-white">
+            Contact
+          </a>
         </div>
 
         <a
@@ -201,21 +322,18 @@ function App() {
             </span>
           </h1>
 
-          
           <h2 className="mt-8 max-w-xl text-xl font-medium leading-relaxed text-gray-200 sm:text-2xl">
             Aspiring AI Engineer specializing in
-            <span className="text-violet-400"> Machine Learning</span>,
-            NLP and intelligent systems.
+            <span className="text-violet-400"> Machine Learning</span>, NLP and
+            intelligent systems.
           </h2>
 
           <p className="mt-5 max-w-lg text-base leading-8 text-gray-400">
             Third-year engineering student passionate about Artificial
-            Intelligence, Machine Learning, Natural Language Processing
-            and Computer Vision. I develop intelligent solutions that
-            transform data into meaningful insights and solve real-world
-            problems.
+            Intelligence, Machine Learning, Natural Language Processing and
+            Computer Vision. I develop intelligent solutions that transform data
+            into meaningful insights and solve real-world problems.
           </p>
-
 
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
@@ -238,17 +356,23 @@ function App() {
           </div>
 
           <div className="mt-10 flex items-center gap-5 text-gray-500">
-            <a href="#" aria-label="GitHub" className="transition hover:text-white">
+            <a
+              href="https://github.com/NassiraSgr/"
+              aria-label="GitHub"
+              className="transition hover:text-white"
+            >
               {/* <GitHub size={20} /> */}
               <span>GitHub</span>
             </a>
-            <a href="#" aria-label="LinkedIn" className="transition hover:text-white">
+            <a
+              href="https://www.linkedin.com/in/nassira-soghar-596363295/"
+              aria-label="LinkedIn"
+              className="transition hover:text-white"
+            >
               <Linkedin size={20} />
             </a>
             <span className="h-5 w-px bg-white/20" />
-            <span className="text-xs tracking-wide">
-              Based in Morocco
-            </span>
+            <span className="text-xs tracking-wide">Based in Morocco</span>
           </div>
         </motion.div>
 
@@ -264,7 +388,7 @@ function App() {
 
           <motion.div
             animate={{ rotate: 360 }}
-            transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+            transition={{ duration: 35, repeat: Infinity, ease: 'linear' }}
             className="absolute h-[26rem] w-[26rem] rounded-full border border-dashed border-violet-400/20"
           />
 
@@ -291,7 +415,6 @@ function App() {
         </motion.div>
       </section>
 
-
       {/* About Me */}
       <section
         id="about"
@@ -313,34 +436,29 @@ function App() {
           </h2>
 
           <div className="mt-12 grid gap-12 lg:grid-cols-2">
-
             {/* Introduction */}
             <div>
-              <h3 className="mb-5 text-2xl font-semibold">
-                Who am I?
-              </h3>
+              <h3 className="mb-5 text-2xl font-semibold">Who am I?</h3>
 
-              
-                <p className="text-base leading-8 text-gray-400">
-                  I'm a third-year engineering student specializing in
-                  Software Engineering and Artificial Intelligence at the
-                  Faculty of Sciences and Techniques of Errachidia, Morocco.
-                </p>
+              <p className="text-base leading-8 text-gray-400">
+                I'm a third-year engineering student specializing in Software
+                Engineering and Artificial Intelligence at the Faculty of
+                Sciences and Techniques of Errachidia, Morocco.
+              </p>
 
-                <p className="mt-5 text-base leading-8 text-gray-400">
-                  My main interests are Artificial Intelligence, Machine
-                  Learning, Natural Language Processing, Large Language Models
-                  and Computer Vision. I enjoy exploring AI techniques,
-                  experimenting with models and building intelligent systems.
-                </p>
+              <p className="mt-5 text-base leading-8 text-gray-400">
+                My main interests are Artificial Intelligence, Machine Learning,
+                Natural Language Processing, Large Language Models and Computer
+                Vision. I enjoy exploring AI techniques, experimenting with
+                models and building intelligent systems.
+              </p>
 
-                <p className="mt-5 text-base leading-8 text-gray-400">
-                  Through my academic and professional projects, I have gained
-                  practical experience in developing AI-powered solutions,
-                  from data processing and model experimentation to integrating
-                  AI models into functional applications.
-                </p>
-
+              <p className="mt-5 text-base leading-8 text-gray-400">
+                Through my academic and professional projects, I have gained
+                practical experience in developing AI-powered solutions, from
+                data processing and model experimentation to integrating AI
+                models into functional applications.
+              </p>
 
               <div className="mt-8 rounded-2xl border border-violet-400/20 bg-violet-400/[0.06] p-6">
                 <p className="text-sm font-medium text-violet-300">
@@ -349,8 +467,8 @@ function App() {
 
                 <p className="mt-3 text-lg leading-7 text-gray-200">
                   Seeking a 6-month PFE internship starting in February 2027,
-                  focused on Artificial Intelligence, Machine Learning,
-                  NLP or Data Science.
+                  focused on Artificial Intelligence, Machine Learning, NLP or
+                  Data Science.
                 </p>
               </div>
             </div>
@@ -362,7 +480,6 @@ function App() {
               </h3>
 
               <div className="grid gap-4 sm:grid-cols-2">
-
                 <div className="rounded-2xl border border-white/10 bg-white/[0.03] p-6 transition hover:border-violet-400/40">
                   <BrainCircuit className="mb-5 text-violet-400" size={30} />
                   <h4 className="font-semibold">Machine Learning</h4>
@@ -395,14 +512,12 @@ function App() {
                     Exploring visual data and image recognition systems.
                   </p>
                 </div>
-
               </div>
             </div>
-
           </div>
         </motion.div>
       </section>
-      
+
       {/* Experience */}
       <section
         id="experience"
@@ -423,12 +538,11 @@ function App() {
           </h2>
 
           <p className="mt-5 max-w-xl leading-7 text-gray-400">
-            My academic background and professional experiences have
-            shaped my journey in software engineering and artificial intelligence.
+            My academic background and professional experiences have shaped my
+            journey in software engineering and artificial intelligence.
           </p>
 
           <div className="mt-16 grid gap-16 lg:grid-cols-2">
-
             {/* Professional Experience */}
             <div>
               <h3 className="mb-10 flex items-center gap-3 text-2xl font-semibold">
@@ -439,7 +553,6 @@ function App() {
               </h3>
 
               <div className="relative ml-3 border-l border-violet-400/30 pl-8">
-
                 {/* Tanger Alliance */}
                 <div className="relative pb-12">
                   <span className="absolute -left-[2.55rem] top-1 h-4 w-4 rounded-full border-2 border-violet-400 bg-[#09090f]" />
@@ -456,19 +569,27 @@ function App() {
                     Tanger Alliance · Morocco
                   </p>
 
-                  
                   <p className="mt-4 text-sm leading-7 text-gray-400">
                     Developed an AI-powered customer feedback analysis module
                     using a hybrid NLP pipeline combining BART-MNLI for
                     zero-shot classification and Qwen2.5 for generating
-                    criterion-based summaries. Integrated the pipeline into
-                    an existing customer satisfaction application.
+                    criterion-based summaries. Integrated the pipeline into an
+                    existing customer satisfaction application.
                   </p>
 
-
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {["Python", "BART-MNLI", "Qwen2.5", "FastAPI", "MySQL", "React"].map((item) => (
-                      <span key={item} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-gray-300">
+                    {[
+                      'Python',
+                      'BART-MNLI',
+                      'Qwen2.5',
+                      'FastAPI',
+                      'MySQL',
+                      'React',
+                    ].map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-gray-300"
+                      >
                         {item}
                       </span>
                     ))}
@@ -492,20 +613,22 @@ function App() {
                   </p>
 
                   <p className="mt-4 text-sm leading-7 text-gray-400">
-                    Developed a data management application for
-                    electoral information, using a web-based architecture
-                    to organize and manage data.
+                    Developed a data management application for electoral
+                    information, using a web-based architecture to organize and
+                    manage data.
                   </p>
 
                   <div className="mt-4 flex flex-wrap gap-2">
-                    {["Laravel", "PHP", "MySQL"].map((item) => (
-                      <span key={item} className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-gray-300">
+                    {['Laravel', 'PHP', 'MySQL'].map((item) => (
+                      <span
+                        key={item}
+                        className="rounded-lg border border-white/10 px-3 py-1.5 text-xs text-gray-300"
+                      >
                         {item}
                       </span>
                     ))}
                   </div>
                 </div>
-
               </div>
             </div>
 
@@ -519,7 +642,6 @@ function App() {
               </h3>
 
               <div className="relative ml-3 border-l border-blue-400/30 pl-8">
-
                 <div className="relative pb-10">
                   <span className="absolute -left-[2.55rem] top-1 h-4 w-4 rounded-full border-2 border-blue-400 bg-[#09090f]" />
 
@@ -551,9 +673,7 @@ function App() {
                     Bachelor's Degree
                   </h4>
 
-                  <p className="mt-1 text-gray-400">
-                    Software Engineering
-                  </p>
+                  <p className="mt-1 text-gray-400">Software Engineering</p>
 
                   <p className="mt-2 text-sm text-gray-500">
                     Faculty of Sciences and Techniques of Errachidia
@@ -567,9 +687,7 @@ function App() {
                     2021 – 2023
                   </p>
 
-                  <h4 className="mt-3 text-xl font-semibold">
-                    DEUST – MIP
-                  </h4>
+                  <h4 className="mt-3 text-xl font-semibold">DEUST – MIP</h4>
 
                   <p className="mt-1 text-gray-400">
                     Mathematics, Computer Science and Physics
@@ -583,9 +701,7 @@ function App() {
                 <div className="relative">
                   <span className="absolute -left-[2.55rem] top-1 h-4 w-4 rounded-full border-2 border-blue-400/60 bg-[#09090f]" />
 
-                  <p className="text-sm font-medium text-blue-300">
-                    2021
-                  </p>
+                  <p className="text-sm font-medium text-blue-300">2021</p>
 
                   <h4 className="mt-3 text-xl font-semibold">
                     High School Diploma
@@ -595,14 +711,12 @@ function App() {
                     Physical Sciences · French Option
                   </p>
                 </div>
-
               </div>
             </div>
-
           </div>
         </motion.div>
       </section>
-      
+
       {/* Technical Skills */}
       <section
         id="skills"
@@ -623,8 +737,8 @@ function App() {
           </h2>
 
           <p className="mt-5 max-w-xl leading-7 text-gray-400">
-            Technologies and tools I have explored and used
-            throughout my academic and professional projects.
+            Technologies and tools I have explored and used throughout my
+            academic and professional projects.
           </p>
 
           <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -645,9 +759,7 @@ function App() {
                   <Code2 size={20} className="text-gray-500" />
                 </div>
 
-                <h3 className="text-xl font-semibold">
-                  {group.title}
-                </h3>
+                <h3 className="text-xl font-semibold">{group.title}</h3>
 
                 <p className="mt-3 min-h-12 text-sm leading-6 text-gray-400">
                   {group.description}
@@ -689,20 +801,42 @@ function App() {
               <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
                 Projects & <span className="text-violet-400">Experiments.</span>
               </h2>
+              
+              <div className="mb-10 flex flex-wrap gap-3 mt-5">
+                {filters.map((filter) => (
+                  <button
+                    key={filter}
+                    onClick={() => setActiveFilter(filter)}
+                    className={`rounded-full border px-5 py-2.5 text-sm transition-all duration-300 ${
+                      activeFilter === filter
+                        ? 'border-violet-400 bg-violet-500 text-white shadow-lg shadow-violet-500/20'
+                        : 'border-white/10 bg-white/[0.03] text-gray-400 hover:border-violet-400/40 hover:text-white'
+                    }`}
+                  >
+                    {filter}
+                  </button>
+                ))}
+              </div>
 
               <p className="mt-5 max-w-xl leading-7 text-gray-400">
-                A selection of projects where I explore AI, machine learning
-                and software engineering to solve practical problems.
+                A selection of projects where I explore AI, machine learning and
+                software engineering to solve practical problems.
               </p>
             </div>
 
             <span className="text-sm text-gray-500">
-              04 projects / 2025–2026
+              {filteredProjects.length} projects
             </span>
           </div>
 
-          <div className="grid gap-7 md:grid-cols-2">
-            {projects.map((project) => (
+          <div
+            className={`grid gap-7 ${
+              filteredProjects.length === 1
+                ? 'grid-cols-1 max-w-2xl mx-auto'
+                : 'grid-cols-1 md:grid-cols-2'
+            }`}
+          >
+            {filteredProjects.map((project) => (
               <motion.article
                 key={project.number}
                 whileHover={{ y: -7 }}
@@ -738,7 +872,7 @@ function App() {
                     </span>
 
                     <span className="text-xs text-gray-500">
-                      {project.number} / 04
+                      {project.number} / 09
                     </span>
                   </div>
 
@@ -750,6 +884,17 @@ function App() {
                     {project.description}
                   </p>
 
+                  {project.contribution && (
+                    <div className="mt-4 border-l-2 border-violet-400/50 pl-3">
+                      <p className="text-xs font-medium text-violet-300">
+                        My Contribution
+                      </p>
+                      <p className="mt-1 text-sm leading-6 text-gray-400">
+                        {project.contribution}
+                      </p>
+                    </div>
+                  )}
+
                   <div className="mt-6 flex flex-wrap gap-2">
                     {project.technologies.map((tech) => (
                       <span
@@ -760,13 +905,30 @@ function App() {
                       </span>
                     ))}
                   </div>
+
+                  {project.links?.length > 0 && (
+                    <div className="mt-7 flex flex-wrap gap-3">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.label}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-xl border border-violet-400/30 bg-violet-400/10 px-4 py-2.5 text-sm text-violet-300 transition duration-300 hover:border-violet-400 hover:bg-violet-400/20 hover:text-white"
+                        >
+                          {link.label}
+                          <ArrowUpRight size={16} />
+                        </a>
+                      ))}
+                    </div>
+                  )}
                 </div>
               </motion.article>
             ))}
           </div>
         </motion.div>
       </section>
-      
+
       {/* Contact */}
       <section id="contact" className="relative overflow-hidden px-6 py-28">
         <div className="absolute inset-0 -z-10 bg-gradient-to-b from-violet-950/10 to-transparent" />
@@ -791,17 +953,17 @@ function App() {
               </span>
             </h2>
 
-            
             <p className="mx-auto mb-10 max-w-2xl text-base leading-8 text-gray-400">
-              I am currently seeking a 6-month end-of-studies internship
-              (PFE) starting in February 2027, where I can contribute to
-              Artificial Intelligence, Machine Learning, NLP or Data
-              Science projects and further develop my AI engineering skills.
+              I am currently seeking a 6-month end-of-studies internship (PFE)
+              starting in February 2027, where I can contribute to Artificial
+              Intelligence, Machine Learning, NLP or Data Science projects and
+              further develop my AI engineering skills.
             </p>
 
-
             <a
-              href="mailto:nassirasog@gmail.com"
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=nassirasog@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-3 rounded-full bg-violet-500 px-7 py-4 font-semibold text-white transition hover:bg-violet-400"
             >
               <Mail size={18} />
@@ -845,7 +1007,9 @@ function App() {
       {/* Footer */}
       <footer className="border-t border-white/10 px-6 py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 text-sm text-gray-500 md:flex-row">
-          <p>© {new Date().getFullYear()} Nassira SOGHAR. All rights reserved.</p>
+          <p>
+            © {new Date().getFullYear()} Nassira SOGHAR. All rights reserved.
+          </p>
           <a href="#home" className="transition hover:text-violet-400">
             Back to top ↑
           </a>
