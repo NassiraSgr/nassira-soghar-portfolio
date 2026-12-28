@@ -203,6 +203,13 @@ const skillGroups = [
       'FAISS',
       'SHAP',
     ],
+    links: [
+      {
+        label: 'GitHub Repository',
+        url: 'https://github.com/NassiraSgr/fst-assistant-rag',
+
+      },
+    ],
   },
   {
     number: '02',
